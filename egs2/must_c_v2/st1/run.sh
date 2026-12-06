@@ -18,6 +18,19 @@ inference_config=conf/tuning/decode_st_conformer.yaml
 src_nbpe=4000
 tgt_nbpe=4000
 
+# en-ja: its own training and decoding configs, the model of the best
+# validation accuracy, and sacrebleu with the MeCab tokenizer for BLEU (which
+# needs "pip install sacrebleu[ja]") and Asian-language support for TER.
+tgt_lang_opts=()
+if [ "${tgt_lang}" = ja ]; then
+    st_config=conf/tuning/train_st_conformer_lr1e-3_ep50.yaml
+    inference_config=conf/tuning/decode_st_conformer_minlen0.5_maxlen1.2.yaml
+    tgt_lang_opts=(
+        --inference_st_model valid.acc.best.pth
+        --sacrebleu_opts "-tok ja-mecab -l en-ja --ter-asian-support"
+    )
+fi
+
 # tc: truecase
 # lc: lowercase
 # lc.rm: lowercase with punctuation removal
@@ -47,4 +60,5 @@ tgt_case=tc
     --test_sets "${test_set}" \
     --src_bpe_train_text "data/${train_set}/text.${src_case}.${src_lang}" \
     --tgt_bpe_train_text "data/${train_set}/text.${tgt_case}.${tgt_lang}" \
-    --lm_train_text "data/${train_set}/text.${tgt_case}.${tgt_lang}"  "$@"
+    --lm_train_text "data/${train_set}/text.${tgt_case}.${tgt_lang}" \
+    "${tgt_lang_opts[@]}" "$@"

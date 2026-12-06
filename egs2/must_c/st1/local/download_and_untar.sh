@@ -28,8 +28,12 @@ if [ ! -d "${data}" ]; then
 fi
 
 langs="de_es_fr_it_nl_pt_ro_ru_zh"
+if [ ${version} = "v2" ]; then
+    # en-ja is only in MuST-C v2.
+    langs="${langs}_ja"
+fi
 if [ ! "$(echo ${langs} | grep ${lang})" ]; then
-    echo "$0: no such lang ${lang}"
+    echo "$0: no such lang ${lang} in MuST-C ${version}"
     exit 1;
 fi
 
@@ -51,6 +55,10 @@ if [ ${version} = "v1" ]; then
     tar_path=${data}/MUSTC_v1.0_en-${lang}.tar.gz
 elif [ ${version} = "v2" ]; then
     tar_path=${data}/MUSTC_v2.0_en-${lang}.tar.gz
+    if [ "${lang}" = "ja" ] && [ ! -f "${tar_path}" ]; then
+        # The archive of en-ja without H5 files has another name.
+        tar_path=${data}/MUSTC_v2.0__KSA__en-ja__without-H5.tar.gz
+    fi
 fi
 
 

@@ -151,6 +151,7 @@ hyp_cleaner=none # Text cleaner for hypotheses (may be used with external tokeni
 g2p=none         # g2p method (needed if token_type=phn).
 score_opts=                # The options given to sclite scoring
 local_score_opts=          # The options given to local/score.sh.
+sacrebleu_opts=            # Extra options given to sacrebleu (e.g., "-tok ja-mecab -l en-ja").
 st_speech_fold_length=800 # fold_length for speech data during ST training.
 st_text_fold_length=150   # fold_length for text data during ST training.
 lm_fold_length=150         # fold_length for LM training.
@@ -263,6 +264,8 @@ Options:
     --g2p           # g2p method (default="${g2p}").
     --score_opts             # The options given to sclite scoring (default="{score_opts}").
     --local_score_opts       # The options given to local/score.sh (default="{local_score_opts}").
+    --sacrebleu_opts         # Extra options given to sacrebleu (default="${sacrebleu_opts}").
+                             # e.g., --sacrebleu_opts "-tok ja-mecab -l en-ja" for Japanese targets.
     --st_speech_fold_length # fold_length for speech data during ST training (default="${st_speech_fold_length}").
     --st_text_fold_length   # fold_length for text data during ST training (default="${st_text_fold_length}").
     --lm_fold_length         # fold_length for LM training (default="${lm_fold_length}").
@@ -1619,7 +1622,7 @@ if ! "${skip_eval}"; then
                 echo "Case sensitive BLEU result (single-reference)" > ${_scoredir}/result.tc.txt
                 sacrebleu "${_scoredir}/ref.trn.detok" \
                           -i "${_scoredir}/hyp.trn.detok" \
-                          -m bleu chrf ter \
+                          -m bleu chrf ter ${sacrebleu_opts} \
                           >> ${_scoredir}/result.tc.txt
 
                 log "Write a case-sensitive BLEU (single-reference) result in ${_scoredir}/result.tc.txt"
@@ -1631,7 +1634,7 @@ if ! "${skip_eval}"; then
             echo "Case insensitive BLEU result (single-reference)" > ${_scoredir}/result.lc.txt
             sacrebleu -lc "${_scoredir}/ref.trn.detok.lc.rm" \
                       -i "${_scoredir}/hyp.trn.detok.lc.rm" \
-                      -m bleu chrf ter \
+                      -m bleu chrf ter ${sacrebleu_opts} \
                       >> ${_scoredir}/result.lc.txt
             log "Write a case-insensitve BLEU (single-reference) result in ${_scoredir}/result.lc.txt"
 
@@ -1665,14 +1668,14 @@ if ! "${skip_eval}"; then
                 if [ ${tgt_case} = "tc" ]; then
                     echo "Case sensitive BLEU result (multi-references)" >> ${_scoredir}/result.tc.txt
                     sacrebleu ${case_sensitive_refs} \
-                        -i ${_scoredir}/hyp.trn.detok.lc.rm -m bleu chrf ter \
+                        -i ${_scoredir}/hyp.trn.detok.lc.rm -m bleu chrf ter ${sacrebleu_opts} \
                         >> ${_scoredir}/result.tc.txt
                     log "Write a case-sensitve BLEU (multi-reference) result in ${_scoredir}/result.tc.txt"
                 fi
 
                 echo "Case insensitive BLEU result (multi-references)" >> ${_scoredir}/result.lc.txt
                 sacrebleu -lc ${case_insensitive_refs} \
-                    -i ${_scoredir}/hyp.trn.detok.lc.rm -m bleu chrf ter \
+                    -i ${_scoredir}/hyp.trn.detok.lc.rm -m bleu chrf ter ${sacrebleu_opts} \
                     >> ${_scoredir}/result.lc.txt
                 log "Write a case-insensitve BLEU (multi-reference) result in ${_scoredir}/result.lc.txt"
             fi
