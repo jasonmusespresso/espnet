@@ -61,3 +61,17 @@
 |dataset|score|verbose_score|
 |---|---|---|
 |decode_rnnt_tsd_mse4_scorenormduring_beam10_st_model_valid.loss.ave_10best/tst-COMMON.en-de|27.6|60.2/33.6/21.0/13.7 (BP = 0.998 ratio = 0.998 hyp_len = 51602 ref_len = 51699)|
+
+## Attentional Enc-Dec, en-ja (st_train_st_conformer_raw_en_ja_bpe_tc4000_sp)
+
+- ST config: [train_st_conformer_lr1e-3_ep50.yaml](./conf/tuning/train_st_conformer_lr1e-3_ep50.yaml)
+- Inference config: [decode_st_conformer_minlen0.5_maxlen1.2.yaml](./conf/tuning/decode_st_conformer_minlen0.5_maxlen1.2.yaml)
+- BLEU is computed with `--sacrebleu_opts "-tok ja-mecab -l en-ja"`, which needs `pip install sacrebleu[ja]`.
+- Download model and run inference (set `tgt_lang=ja` in `run.sh`):
+
+    `./run.sh --skip_data_prep false --skip_train true --download_model jasonmusespresso/must_c_v2_st_train_st_conformer_raw_en_ja_bpe_tc4000_sp_valid`
+
+|dataset|score|verbose_score|
+|---|---|---|
+|decode_st_conformer_st_model_valid.acc.best/tst-COMMON.en-ja|11.5|42.1/17.2/8.1/4.0 (BP = 0.932 ratio = 0.935 hyp_len = 51925 ref_len = 55563)|
+|decode_st_conformer_st_model_valid.acc.best/tst-HE.en-ja|12.2|42.0/17.6/8.3/4.2 (BP = 0.960 ratio = 0.961 hyp_len = 12241 ref_len = 12744)|

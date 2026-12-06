@@ -18,6 +18,18 @@ inference_config=conf/tuning/decode_st_conformer.yaml
 src_nbpe=4000
 tgt_nbpe=4000
 
+# Target-specific settings. sacrebleu needs its own tokenizer for ja and zh;
+# ja-mecab requires "pip install sacrebleu[ja]".
+sacrebleu_opts=()
+if [ "${tgt_lang}" = ja ]; then
+    st_config=conf/tuning/train_st_conformer_lr1e-3_ep50.yaml
+    inference_config=conf/tuning/decode_st_conformer_minlen0.5_maxlen1.2.yaml
+    sacrebleu_opts=(--sacrebleu_opts "-tok ja-mecab -l en-ja")
+elif [ "${tgt_lang}" = zh ]; then
+    tgt_nbpe=8000
+    sacrebleu_opts=(--sacrebleu_opts "-tok zh -l en-zh")
+fi
+
 # tc: truecase
 # lc: lowercase
 # lc.rm: lowercase with punctuation removal
@@ -47,4 +59,5 @@ tgt_case=tc
     --test_sets "${test_set}" \
     --src_bpe_train_text "data/${train_set}/text.${src_case}.${src_lang}" \
     --tgt_bpe_train_text "data/${train_set}/text.${tgt_case}.${tgt_lang}" \
-    --lm_train_text "data/${train_set}/text.${tgt_case}.${tgt_lang}"  "$@"
+    --lm_train_text "data/${train_set}/text.${tgt_case}.${tgt_lang}" \
+    "${sacrebleu_opts[@]}" "$@"
