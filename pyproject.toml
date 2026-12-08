@@ -277,6 +277,9 @@ egs2 = [
   "sacrebleu>=1.5.1",
   "praatio>=6,<7",
   "scikit-learn>=1.0.0",
+  # pyscripts/feats (SSL feature dumping and k-means labels for discrete-unit
+  # recipes) write features through espnet2/legacy/utils/cli_writers.py.
+  "h5py>=2.10.0",
 ]
 
 # Dependencies for SpeechLM training (espnet2/speechlm).
