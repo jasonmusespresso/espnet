@@ -337,7 +337,7 @@ def main():
                         "resampy is required to resample audio when --fs differs "
                         "from the input sample rate. "
                         "Please install ESPnet recipe deps: "
-                        "pip install 'espnet[recipe]' (or 'espnet[all]')"
+                        "pip install 'espnet[egs2]' (or 'espnet[all]')"
                     )
                 wave = resampy.resample(wave, rate, args.fs, axis=0)
                 rate = args.fs
