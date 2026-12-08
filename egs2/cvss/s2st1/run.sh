@@ -8,6 +8,10 @@ set -o pipefail
 # language related
 src_lang=es # ar ca cy de et es fa fr id it ja lv mn nl pt ru sl sv ta tr zh
 version=c # c or t (please refer to cvss paper for details)
+# Source of the Common Voice 4.0 clips: covost2_hf (CoVoST 2 on the Hugging Face
+# Hub, downloaded automatically) or commonvoice (the release itself, see
+# local/data.sh)
+src_audio=covost2_hf
 
 train_set=train_${src_lang}
 train_dev=dev_${src_lang}
@@ -22,7 +26,7 @@ inference_config=conf/decode_s2st.yaml
     --ngpu 1 \
     --stage 5 \
     --nj 1 \
-    --local_data_opts "--stage 0 --src_lang ${src_lang} --version ${version}" \
+    --local_data_opts "--stage 0 --src_lang ${src_lang} --version ${version} --src_audio ${src_audio}" \
     --feats_type raw \
     --audio_format "wav" \
     --use_src_lang ${use_src_lang} \

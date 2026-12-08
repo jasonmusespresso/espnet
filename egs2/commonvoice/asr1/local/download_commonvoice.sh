@@ -7,7 +7,8 @@
 # Mozilla does not serve the Common Voice archives from public URLs anymore
 # (the old voice-prod-bundler-*.s3.amazonaws.com links return 403): the download
 # links are signed and only handed out after the license has been accepted on
-# https://commonvoice.mozilla.org/en/datasets. This script therefore
+# Mozilla Data Collective (https://datacollective.mozillafoundation.org), which
+# distributes Common Voice since October 2025. This script therefore
 #   1. does nothing if the corpus is already unpacked in <data-dir>,
 #   2. downloads <url> if one is given (i.e. the signed link from the website),
 #   3. unpacks an archive that was placed in or next to <data-dir> by hand,
@@ -74,25 +75,19 @@ if [ -n "${url}" ]; then
 elif [ -n "${local_archive}" ]; then
   echo "$0: using the already downloaded ${local_archive}"
 else
-  # cv-corpus-4-2019-12-10 -> 4.0, cv-corpus-5.1-2020-06-22 -> 5.1
-  hf_version=$(echo "${corpus}" | sed -E 's/^cv-corpus-([0-9]+(\.[0-9]+)?).*/\1/')
-  case "${hf_version}" in
-    *.*) ;;
-    *) hf_version="${hf_version}.0" ;;
-  esac
   cat <<MESSAGE
 $0: ${corpus} (${lang}) cannot be downloaded automatically.
-Mozilla does not distribute Common Voice through public URLs anymore, so the
-corpus has to be obtained manually (its terms have to be accepted once):
-  1. open https://commonvoice.mozilla.org/en/datasets
-  2. select the release "${corpus}" and the language of "${lang}",
+Mozilla does not distribute Common Voice through public URLs anymore, and its
+copies on the Hugging Face Hub were removed in October 2025, so the corpus has
+to be obtained manually (its terms have to be accepted once):
+  1. open https://datacollective.mozillafoundation.org
+  2. find the release "${corpus}" and the language of "${lang}",
      then accept the terms to get a download link
+     (older releases may not be offered anymore)
   3. download ${archive} from that link and put it in
        ${data}/
      (recipes that accept --cv_data_url can also fetch it for you; quote the
       link, it contains '&': ./local/data.sh --cv_data_url '<link>')
-The same data is also available, after accepting the terms, from
-  https://huggingface.co/datasets/mozilla-foundation/common_voice_${hf_version/./_}
 MESSAGE
   exit 1
 fi
