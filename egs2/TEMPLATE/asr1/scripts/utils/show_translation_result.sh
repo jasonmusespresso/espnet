@@ -44,12 +44,16 @@ cat << EOF
 
 EOF
 
-# only show BLEU score for now
-metrics="bleu"
+# BLEU of the text output, and for S2ST the ASR-BLEU of the speech output and
+# the BLEU of the ST subtask
+metrics="bleu asr_bleu st_subtask_bleu"
 while IFS= read -r expdir; do
     if ls "${expdir}"/*/*/score_*/result.${case}.txt &> /dev/null; then
         echo "## $(basename ${expdir})"
         for type in ${metrics}; do
+            if ! ls "${expdir}"/*/*/score_"${type}"/result."${case}".txt &> /dev/null; then
+                continue
+            fi
             cat << EOF
 
 ### ${type^^}

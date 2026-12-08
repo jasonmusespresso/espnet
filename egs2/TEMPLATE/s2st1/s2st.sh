@@ -1562,7 +1562,7 @@ if ! "${skip_eval}"; then
         done
 
         # Show results in Markdown syntax
-        scripts/utils/show_translation_result.sh --case lc.rm "${s2st_exp}" > "${s2st_exp}"/RESULTS.md
+        scripts/utils/show_translation_result.sh --case lc "${s2st_exp}" > "${s2st_exp}"/RESULTS.md
         cat "${s2st_exp}"/RESULTS.md
     fi
 else
