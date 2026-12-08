@@ -42,6 +42,7 @@ if __name__ == "__main__":
         wav = wav[:-4]  # remove suffix .mp3
         if wav not in full_id_info.keys():
             print("{} not found, possibly due to data mismatch".format(wav))
+            continue
         full_id = full_id_info[wav]
         tgt_wavscp.write(
             "{} {}\n".format(
