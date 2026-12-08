@@ -1591,6 +1591,23 @@ if ! "${skip_packing}"; then
         if [ "${nlsyms_txt}" != none ]; then
             _opts+="--option ${nlsyms_txt} "
         fi
+        if "${use_discrete_unit}"; then
+            # The k-means model and the unit list are needed to extract targets
+            # for fine-tuning and to train a matching unit vocoder.
+            _opts+="--option ${km_dir}/km_${feature_num_clusters}.mdl "
+            _opts+="--option ${unit_tokendir}/tokens.txt "
+        fi
+        if [ "${vocoder_file}" != none ] && [ -f "${vocoder_file}" ]; then
+            # Copy it next to the model so that it is packed under a relative path.
+            _vocdir="${s2st_exp}/vocoder"
+            mkdir -p "${_vocdir}"
+            cp "${vocoder_file}" "${_vocdir}/"
+            _opts+="--option ${_vocdir}/$(basename "${vocoder_file}") "
+            if [ -f "$(dirname "${vocoder_file}")/config.yml" ]; then
+                cp "$(dirname "${vocoder_file}")/config.yml" "${_vocdir}/"
+                _opts+="--option ${_vocdir}/config.yml "
+            fi
+        fi
         # shellcheck disable=SC2086
         ${python} -m espnet2.bin.pack s2st \
             --s2st_train_config "${s2st_exp}"/config.yaml \
