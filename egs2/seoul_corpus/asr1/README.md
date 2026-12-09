@@ -20,7 +20,7 @@ $SEOUL_CORPUS/label.tgz               $SEOUL_CORPUS/label/*.TextGrid
 ```
 
 The audio is 22.05 kHz and the recipe trains at 16 kHz, so stage 3 needs a
-resampler: `pip install 'espnet[recipe]'` if you hit `RuntimeError: resampy is
+resampler: `pip install 'espnet[egs2]'` if you hit `RuntimeError: resampy is
 required to resample audio`.
 
 **Both configs put a frozen SSL model in front of the encoder, and that is not

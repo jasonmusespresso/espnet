@@ -279,6 +279,9 @@ egs2 = [
   "sacrebleu>=1.5.1",
   "praatio>=6,<7",
   "scikit-learn>=1.0.0",
+  # The k-means scripts of discrete-unit recipes (perform_kmeans.sh) import
+  # espnet2/legacy/utils/cli_readers.py and cli_writers.py, which import h5py.
+  "h5py>=2.10.0",
 ]
 
 # Dependencies for SpeechLM training (espnet2/speechlm).

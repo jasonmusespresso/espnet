@@ -44,12 +44,6 @@ OPTIONAL_IMPORTS = {
     # In no extra.
     "espnet2.speechlm.trainer.deepspeed_trainer": {"deepspeed"},
     "espnet3.systems.speechlm.src.trainer.deepspeed_trainer": {"deepspeed"},
-    # The [test] extra only: legacy HDF5 readers and writers.
-    "espnet2.legacy.transform.cmvn": {"h5py"},
-    "espnet2.legacy.transform.perturb": {"h5py"},
-    "espnet2.legacy.utils.cli_readers": {"h5py"},
-    "espnet2.legacy.utils.cli_writers": {"h5py"},
-    "espnet2.legacy.utils.io_utils": {"h5py"},
     # The [sds] extra, which [all] leaves out.
     "espnet2.sds.end_to_end.mini_omni.inference": {"litgpt", "whisper"},
     "espnet2.sds.end_to_end.mini_omni.litgpt": {"litgpt"},
