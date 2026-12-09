@@ -193,7 +193,8 @@ if [ ${stage} -le 2 ] && [ ${stop_stage} -ge 2 ] && ! [[ " ${skip_stages} " =~ [
     fi
 
     # select portion of data
-    if (( $(echo "${_portion} >= 1.0" | bc -l) )); then
+    # NOTE(jiajunb): compare in awk, as bc may not be installed
+    if awk -v p="${_portion}" 'BEGIN { exit !(p + 0 >= 1.0) }'; then
         cp "${featdir}/${feature_type}/${suffix}${_dset}"/feats.scp "${km_dir}/train.scp"
     else
         nutt=$(<"${featdir}/${feature_type}/${suffix}${_dset}"/feats.scp wc -l)
