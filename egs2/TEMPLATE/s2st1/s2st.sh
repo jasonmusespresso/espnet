@@ -1511,7 +1511,7 @@ if ! "${skip_eval}"; then
                 --nlsyms_txt "${score_nlsyms_text}" \
                 --cleaner "${score_cleaner}"
 
-            if [ -e "${_dir}/st_subtak/text" ] || ${score_st_subtask} ; then
+            if [ -e "${_dir}/st_subtask/text" ] || ${score_st_subtask} ; then
                 _scoredir="${_dir}/score_st_subtask_bleu"
                 mkdir -p ${_scoredir}
 
@@ -1529,7 +1529,7 @@ if ! "${skip_eval}"; then
 
                 # NOTE(kamo): Don't use cleaner for hyp
                 paste \
-                    <(<"${_dir}/st_subtak/text"  \
+                    <(<"${_dir}/st_subtask/text"  \
                             ${python} -m espnet2.bin.tokenize_text  \
                                 -f 2- --input - --output - \
                                 --token_type word \
@@ -1562,7 +1562,7 @@ if ! "${skip_eval}"; then
         done
 
         # Show results in Markdown syntax
-        scripts/utils/show_translation_result.sh --case lc.rm "${s2st_exp}" > "${s2st_exp}"/RESULTS.md
+        scripts/utils/show_translation_result.sh --case lc "${s2st_exp}" > "${s2st_exp}"/RESULTS.md
         cat "${s2st_exp}"/RESULTS.md
     fi
 else
